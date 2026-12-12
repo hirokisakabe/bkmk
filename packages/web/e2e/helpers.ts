@@ -285,11 +285,35 @@ export async function setupMocks(page: Page, extraBookmarks: Bookmark[] = []) {
   );
 }
 
+/**
+ * 位置が落ち着いてから boundingBox を返す。
+ * 直前のドロップによる並び替えアニメーションやスクロール（慣性含む）の途中で座標を取ると、
+ * pointer/touch が対象要素の外に当たって drag が始まらないため、連続して同じ値になるまで待つ。
+ */
+export async function stableBoundingBox(locator: Locator) {
+  let previous = await locator.boundingBox();
+  for (let i = 0; i < 50; i++) {
+    await locator.page().waitForTimeout(50);
+    const current = await locator.boundingBox();
+    if (
+      previous &&
+      current &&
+      previous.x === current.x &&
+      previous.y === current.y &&
+      previous.width === current.width &&
+      previous.height === current.height
+    ) {
+      return current;
+    }
+    previous = current;
+  }
+  throw new Error('boundingBox が安定しませんでした');
+}
+
 // @dnd-kit の PointerSensor (activationConstraint: { distance: 5 }) に対応したドラッグ操作
 export async function dragTo(page: Page, from: Locator, to: Locator) {
-  const fromBox = await from.boundingBox();
-  const toBox = await to.boundingBox();
-  if (!fromBox || !toBox) throw new Error('boundingBox が取得できませんでした');
+  const fromBox = await stableBoundingBox(from);
+  const toBox = await stableBoundingBox(to);
 
   const fx = fromBox.x + fromBox.width / 2;
   const fy = fromBox.y + fromBox.height / 2;
