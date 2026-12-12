@@ -22,12 +22,12 @@
   },
   "dependencies": {
     "commander": "^13.1.0",
-    "hono": "^4.12.34"
+    "hono": "^4.13.24"
   },
   "devDependencies": {
     "@bkmk/api": "workspace:*",
-    "tsx": "^4.19.4",
     "@types/node": "^22.15.18",
-    "vitest": "^4.1.4"
+    "tsx": "^4.19.4",
+    "vitest": "^4.1.12"
   }
 }
