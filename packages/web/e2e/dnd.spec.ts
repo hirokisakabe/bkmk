@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { BOOKMARKS, FOLDERS, dragTo, makeBookmark, setupMocks } from './helpers';
+import { BOOKMARKS, FOLDERS, dragTo, makeBookmark, setupMocks, stableBoundingBox } from './helpers';
 
 test('同一階層のフォルダをDnDソートすると並び替えAPIが呼ばれる', async ({ page }) => {
   await setupMocks(page);
@@ -513,8 +513,8 @@ test('mobileのtouch操作でもカード全体ではなくhandleからdragを�
   await expect(page.getByTestId('bookmark-drag-overlay-card')).toHaveCount(0);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 
-  const handleBox = await moveHandle.boundingBox();
-  if (!handleBox) throw new Error('boundingBox が取得できませんでした');
+  // カード上の touch で main が（慣性込みで）スクロールするため、止まってから handle の座標を取る
+  const handleBox = await stableBoundingBox(moveHandle);
   const x = handleBox.x + handleBox.width / 2;
   const y = handleBox.y + handleBox.height / 2;
   await cdp.send('Input.dispatchTouchEvent', {
