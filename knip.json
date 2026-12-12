@@ -3,7 +3,7 @@
   "ignoreDependencies": ["vitest"],
   "workspaces": {
     "packages/api": {
-      "ignoreDependencies": ["pino-pretty", "tsx"],
+      "ignoreDependencies": ["pino-pretty", "tsx", "@better-auth/core"],
       "ignoreBinaries": ["tsx"]
     },
     "packages/cli": {
