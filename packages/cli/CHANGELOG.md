@@ -1,5 +1,11 @@
 # @bkmk/cli
 
+## 0.1.2
+
+### Patch Changes
+
+- ea50665: セキュリティ修正のため hono を ^4.13.24 に更新
+
 ## 0.1.1
 
 ### Patch Changes
