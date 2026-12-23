@@ -26,7 +26,7 @@
     "@hono/zod-validator": "^0.7.6",
     "better-auth": "^1.7.30",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.24",
+    "hono": "^4.13.26",
     "hono-pino": "^0.10.3",
     "metascraper": "^5.55.2",
     "metascraper-description": "^5.55.2",
