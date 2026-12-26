@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "commander": "^13.1.0",
-    "hono": "^4.13.24"
+    "hono": "^4.13.26"
   },
   "devDependencies": {
     "@bkmk/api": "workspace:*",
